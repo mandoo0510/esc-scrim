@@ -295,6 +295,8 @@ a.btn{color:var(--text)}
 .stat-msg.ok{color:var(--up)}.stat-msg.err{color:var(--down)}
 
 /* 선수 카드 */
+.nk{color:var(--muted);font-weight:700;margin-right:6px;font-size:.86em}
+.ph h2 .nk{display:inline-block;font-size:15px;font-weight:800;color:var(--y2);background:var(--ysoft);padding:4px 10px;border-radius:999px;vertical-align:middle;margin-right:10px;position:relative;top:-3px}
 .dlg .box.pbox{width:min(620px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:0}
 .ph{position:relative;padding:22px 22px 18px;background:linear-gradient(120deg,rgba(70,110,255,.12),var(--card) 50%,rgba(150,100,255,.10));border-bottom:1px solid var(--line)}
 .ph .x{position:absolute;right:16px;top:16px}
@@ -650,7 +652,7 @@ body.obs .obs-head{display:flex}
       people = '<div class="roster">' + chip('클랜마스터', ro.rep, 'rep') + chip('팀장', ro.lead, 'lead') + (ro.members || []).map(function(n){ return chip('팀원', n); }).join('') + '</div>';
     }
     var plist = players().filter(function(q){ return q.t === r.t.n; });
-    var pls = plist.length ? '<div class="pls"><span>선수 스탯</span>' + plist.map(function(q){ var T = pTot(q); return '<button class="plb" data-t="' + q.t + '" data-n="' + esc(q.name) + '">' + esc(q.name) + (T.any ? '<small>' + T.k + '킬 · ' + fmtN(T.d) + '</small>' : '') + '</button>'; }).join('') + '</div>' : '';
+    var pls = plist.length ? '<div class="pls"><span>선수 스탯</span>' + plist.map(function(q){ var T = pTot(q); return '<button class="plb" data-t="' + q.t + '" data-n="' + esc(q.name) + '">' + pName(q) + (T.any ? '<small>' + T.k + '킬 · ' + fmtN(T.d) + '</small>' : '') + '</button>'; }).join('') + '</div>' : '';
     return '<div class="det">' + people + pls + '<div class="det-h"><span><b>' + esc(r.t.name) + '</b> 매치별 기록</span><span>킬 ' + r.kills + '점 + 순위 ' + r.place + '점 = <b>' + r.pts + '점</b></span></div><div class="dgrid">' + cards + '</div></div>';
   }
   function renderPtsTable(){
@@ -678,6 +680,7 @@ body.obs .obs-head{display:flex}
   }
   function fmtN(n){ return n == null ? '–' : Math.round(n).toLocaleString('ko-KR'); }
   function fmtT(v){ if (v == null) return '–'; var m = Math.floor(v), s = Math.round((v - m) * 60); if (s === 60){ m++; s = 0; } return m + ':' + (s < 10 ? '0' : '') + s; }
+  function pName(p){ return (p.nick ? '<span class="nk">' + esc(p.nick) + '</span>' : '') + esc(p.name); }
   function norm(x){ return String(x || '').toLowerCase().replace(/\s+/g, ''); }
   function rankOf(p, key){
     var mine = pTot(p); if (!mine.any) return null;
@@ -693,7 +696,7 @@ body.obs .obs-head{display:flex}
     if (!curP || !D) return;
     var p = findP(curP); if (!p){ closePlayer(); return; }
     var t = teamOf(p), ti = teamIdx(p.t), T = pTot(p), rk = rankOf(p, 'k'), rd = rankOf(p, 'd');
-    var h = '<div class="ph"><button class="x" id="pX" aria-label="닫기">×</button><div class="eb">Player Stats</div><h2 id="pName">' + esc(p.name) + '</h2>'
+    var h = '<div class="ph"><button class="x" id="pX" aria-label="닫기">×</button><div class="eb">Player Stats</div><h2 id="pName">' + (p.nick ? '<span class="nk">' + esc(p.nick) + '</span>' : '') + esc(p.name) + '</h2>'
       + (t ? '<div class="tm">' + logoHTML(t) + '<span>TEAM ' + t.n + ' · <b>' + esc(t.name) + '</b></span></div>' : '')
       + (rk ? '<div class="ranks"><span>킬 <b>' + rk.r + '위</b> / ' + rk.n + '명</span><span>딜량 <b>' + rd.r + '위</b> / ' + rd.n + '명</span></div>' : '') + '</div>';
     if (!T.any) h += '<div class="pempty">아직 이 선수의 스탯이 들어오지 않았어요. 경기 기록이 입력되면 여기에 표시돼요.</div>';
@@ -711,7 +714,7 @@ body.obs .obs-head{display:flex}
       h += '<div class="pt2wrap"><table class="pt2"><thead><tr><th>매치</th><th>킬</th><th>딜량</th><th>생존</th><th>팀 순위</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
     }
     var mates = players().filter(function(q){ return q.t === p.t && q.name !== p.name; });
-    if (mates.length) h += '<div class="mates"><span>같은 팀</span>' + mates.map(function(q){ return '<button class="mate" data-t="' + q.t + '" data-n="' + esc(q.name) + '">' + esc(q.name) + '</button>'; }).join('') + '</div>';
+    if (mates.length) h += '<div class="mates"><span>같은 팀</span>' + mates.map(function(q){ return '<button class="mate" data-t="' + q.t + '" data-n="' + esc(q.name) + '">' + pName(q) + '</button>'; }).join('') + '</div>';
     $('pbox').innerHTML = h;
   }
   $('pbox').addEventListener('click', function(e){
@@ -728,12 +731,12 @@ body.obs .obs-head{display:flex}
     var raw = $('q').value.trim(), q = norm(raw);
     if (!q || !D){ closeSugg(); return; }
     var out = [];
-    players().forEach(function(p){ var n = norm(p.name), i = n.indexOf(q); if (i >= 0) out.push({ kind: 'p', p: p, sc: (n === q ? -1 : i === 0 ? 0 : 1) }); });
+    players().forEach(function(p){ var n = norm(p.name), k = norm(p.nick), i = n.indexOf(q), j = k ? k.indexOf(q) : -1; if (i < 0 && j < 0) return; var a = i >= 0 ? i : j; out.push({ kind: 'p', p: p, sc: (n === q || k === q ? -1 : a === 0 ? 0 : 1) }); });
     D.teams.forEach(function(t){ var n = norm(t.name), i = n.indexOf(q); if (i >= 0) out.push({ kind: 't', t: t, sc: (n === q ? -1 : i === 0 ? 0 : 1) + .5 }); });
     out.sort(function(a, b){ return a.sc - b.sc; }); out = out.slice(0, 10);
     sgItems = out; sgSel = out.length ? 0 : -1;
     $('sugg').innerHTML = out.length ? out.map(function(o, i){
-      if (o.kind === 'p'){ var t = teamOf(o.p), T = pTot(o.p); return '<button class="sg" role="option" data-i="' + i + '" aria-selected="' + (i === sgSel) + '"><span class="ty pl">선수</span><b>' + hl(o.p.name, raw) + '</b><small>' + (t ? esc(t.name) : '') + (T.any ? ' · ' + T.k + '킬 · ' + fmtN(T.d) : '') + '</small></button>'; }
+      if (o.kind === 'p'){ var t = teamOf(o.p), T = pTot(o.p); return '<button class="sg" role="option" data-i="' + i + '" aria-selected="' + (i === sgSel) + '"><span class="ty pl">선수</span><b>' + (o.p.nick ? '<span class="nk">' + hl(o.p.nick, raw) + '</span>' : '') + hl(o.p.name, raw) + '</b><small>' + (t ? esc(t.name) : '') + (T.any ? ' · ' + T.k + '킬 · ' + fmtN(T.d) : '') + '</small></button>'; }
       return '<button class="sg" role="option" data-i="' + i + '" aria-selected="' + (i === sgSel) + '"><span class="ty">팀</span><b>' + hl(o.t.name, raw) + '</b><small>TEAM ' + o.t.n + '</small></button>';
     }).join('') : '<div class="sg-none">“' + esc(raw) + '”와 일치하는 선수나 팀이 없어요.</div>';
     $('sugg').hidden = false;
