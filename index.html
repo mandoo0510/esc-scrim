@@ -316,9 +316,76 @@ a.btn{color:var(--text)}
 .x{float:right;background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer;line-height:1}
 @media (max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
 
+/* 선수 검색 */
+.find{position:relative;margin:0 0 14px;max-width:520px}
+.find svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.find input{width:100%;background:var(--panel);border:1px solid var(--line2);color:var(--text);font:500 15px var(--body);padding:12px 14px 12px 42px;border-radius:2px;outline:none}
+.find input:focus{border-color:var(--y)}
+.find input::placeholder{color:var(--dim)}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;background:var(--panel);border:1px solid var(--line2);box-shadow:0 14px 40px rgba(0,0,0,.5);max-height:min(420px,60vh);overflow:auto}
+.sg{display:flex;align-items:center;gap:10px;width:100%;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;cursor:pointer;min-width:0}
+.sg:last-child{border-bottom:0}
+.sg:hover,.sg[aria-selected="true"]{background:var(--panel2)}
+.sg .ty{flex:none;font-family:var(--disp);font-weight:700;font-size:11px;letter-spacing:.14em;padding:2px 7px;background:var(--line2);color:var(--muted)}
+.sg .ty.pl{background:rgba(242,169,0,.16);color:var(--y)}
+.sg b{font-weight:700;font-size:14.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sg small{margin-left:auto;flex:none;color:var(--muted);font-size:12px;white-space:nowrap}
+.sg mark{background:none;color:var(--y)}
+.sg-none{padding:14px;color:var(--muted);font-size:13px}
+/* 선수 카드 */
+.dlg .box.pbox{width:min(640px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:0}
+.ph{position:relative;padding:22px 22px 18px;background:linear-gradient(150deg,rgba(242,169,0,.16),var(--panel) 65%);border-bottom:1px solid var(--line2)}
+.ph .x{position:absolute;right:16px;top:14px}
+.ph .eb{font-family:var(--disp);font-weight:600;font-size:12px;letter-spacing:.28em;color:var(--y);text-transform:uppercase}
+.ph h2{margin:6px 0 8px;font-size:34px;letter-spacing:.02em;text-transform:none;word-break:break-all;line-height:1}
+.ph .tm{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px}
+.ph .tm img,.ph .tm .tl{width:24px;height:24px;object-fit:contain;flex:none}
+.ph .tm b{color:var(--text)}
+.ranks{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ranks span{font-size:12px;font-weight:700;padding:3px 9px;background:rgba(255,255,255,.06);border:1px solid var(--line2)}
+.ranks span b{color:var(--y)}
+.pstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line2)}
+.pstats div{padding:14px 16px;border-left:1px solid var(--line)}
+.pstats div:first-child{border-left:0}
+.pstats span{display:block;font-family:var(--disp);font-weight:600;font-size:11.5px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.pstats strong{display:block;font-family:var(--disp);font-weight:700;font-size:28px;line-height:1.1;white-space:nowrap}
+.pstats strong small{font-size:14px;color:var(--muted);font-weight:600;margin-left:2px}
+.pt2wrap{padding:16px 22px 6px;overflow-x:auto}
+.pt2{width:100%;border-collapse:collapse;font-size:13.5px;min-width:420px}
+.pt2 th{font-family:var(--disp);font-weight:600;font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;text-align:right;padding:6px 8px;border-bottom:1px solid var(--line2)}
+.pt2 th:first-child,.pt2 td:first-child{text-align:left}
+.pt2 td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pt2 td:first-child b{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.06em}
+.pt2 td:first-child small{color:var(--muted);margin-left:6px}
+.pt2 td.na{color:var(--dim)}
+.pt2 .w{color:var(--y);font-weight:700}
+.mates{padding:12px 22px 20px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mates>span{font-size:12px;color:var(--muted);margin-right:4px}
+.mate{border:1px solid var(--line2);background:var(--panel2);padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer}
+.mate:hover{border-color:var(--y)}
+.pempty{padding:18px 22px;color:var(--muted);font-size:13.5px;line-height:1.7}
+/* 팀 상세 안의 선수 스탯 */
+.pls{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px;padding-bottom:14px;border-bottom:1px dashed var(--line2)}
+.pls>span{font-size:12px;color:var(--muted);align-self:center;margin-right:2px}
+.plb{display:inline-flex;align-items:baseline;gap:8px;border:1px solid var(--line2);background:var(--panel2);padding:6px 11px;cursor:pointer;font-size:13.5px;font-weight:700;min-width:0;max-width:100%}
+.plb:hover{border-color:var(--y)}
+.plb small{color:var(--muted);font-weight:500;font-size:12px;white-space:nowrap}
+@media (max-width:560px){
+  .pstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pstats div:nth-child(3){border-left:0}
+  .pstats div:nth-child(n+3){border-top:1px solid var(--line)}
+  .ph h2{font-size:28px}
+  .pt2wrap{padding:12px 12px 4px}
+  .mates{padding:12px 12px 18px}
+  .pt2{min-width:0;font-size:12.5px}
+  .pt2 th,.pt2 td{padding:8px 4px}
+  .pt2 td:first-child b{font-size:14px}
+  .pt2 td:first-child small{display:block;margin:1px 0 0}
+}
+
 /* OBS overlay */
 body.obs{background:transparent}
-body.obs::before,body.obs nav,body.obs .hero,body.obs .bar,body.obs .podium,body.obs footer,body.obs .note{display:none}
+body.obs::before,body.obs nav,body.obs .hero,body.obs .bar,body.obs .podium,body.obs footer,body.obs .note,body.obs .find{display:none}
 body.obs .wrap{max-width:none;padding:0}
 body.obs .board{width:max-content;min-width:520px;background:rgba(12,13,15,.92)}
 body.obs .obs-head{display:flex}
@@ -356,6 +423,12 @@ body.obs .obs-head{display:flex}
     </div>
   </header>
 
+  <div class="find" id="find" role="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="선수 · 팀 이름으로 검색" autocomplete="off" spellcheck="false" aria-label="선수 · 팀 검색" aria-controls="sugg" aria-autocomplete="list">
+    <div class="sugg" id="sugg" role="listbox" hidden></div>
+  </div>
+
   <div class="bar">
     <div class="tabs" id="tabs" role="group" aria-label="매치 선택"></div>
     <div class="seg" role="group" aria-label="보기 방식">
@@ -378,6 +451,10 @@ body.obs .obs-head{display:flex}
   <div class="note">
     <div class="legend"><span><i style="background:var(--y)"></i>치킨 (1등)</span><span><i style="border:1px solid var(--line2);background:var(--panel2)"></i>매치 순위</span><span style="color:var(--up)">▲</span><span style="color:var(--down)">▼</span><span>이전 매치 대비 변동</span></div>
     <div>팀을 누르면 팀원과 매치별 순위 · 킬 · 순위 점수를 볼 수 있어요</div>
+  </div>
+
+  <div class="dlg" id="pdlg" hidden role="dialog" aria-modal="true" aria-labelledby="pName">
+    <div class="box pbox cut" id="pbox"></div>
   </div>
 
   <div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT">
@@ -574,7 +651,9 @@ body.obs .obs-head{display:flex}
       var chip = function(role, name, cls){ return name ? '<span class="pp' + (cls ? ' ' + cls : '') + '"><i>' + role + '</i>' + esc(name) + '</span>' : ''; };
       people = '<div class="roster">' + chip('클랜마스터', ro.rep, 'rep') + chip('팀장', ro.lead, 'lead') + (ro.members || []).map(function(n){ return chip('팀원', n); }).join('') + '</div>';
     }
-    return '<div class="det">' + people + '<div class="det-h"><span><b>' + esc(r.t.name) + '</b> 매치별 기록</span><span>킬 ' + r.kills + '점 + 순위 ' + r.place + '점 = <b>' + r.pts + '점</b></span></div><div class="dgrid">' + cards + '</div></div>';
+    var plist = players().filter(function(q){ return q.t === r.t.n; });
+    var pls = plist.length ? '<div class="pls"><span>선수 스탯</span>' + plist.map(function(q){ var T = pTot(q); return '<button class="plb" data-t="' + q.t + '" data-n="' + esc(q.name) + '">' + esc(q.name) + (T.any ? '<small>' + T.k + '킬 · ' + fmtN(T.d) + '</small>' : '') + '</button>'; }).join('') + '</div>' : '';
+    return '<div class="det">' + people + pls + '<div class="det-h"><span><b>' + esc(r.t.name) + '</b> 매치별 기록</span><span>킬 ' + r.kills + '점 + 순위 ' + r.place + '점 = <b>' + r.pts + '점</b></span></div><div class="dgrid">' + cards + '</div></div>';
   }
   function renderPtsTable(){
     var played = []; for (var m = 0; m < D.matches; m++) if (D.res[m].some(function(x){ return x && x.r; })) played.push(m);
@@ -590,6 +669,98 @@ body.obs .obs-head{display:flex}
   $('rows').addEventListener('click', function(e){ var el = e.target.closest('.row[data-team]'); if (el) toggleRow(el); });
   $('rows').addEventListener('keydown', function(e){ if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.row[data-team]')){ e.preventDefault(); toggleRow(e.target); } });
 
+  // ── 선수 스탯 · 검색 ──
+  function players(){ return (D && D.players) || []; }
+  function teamIdx(n){ for (var i = 0; i < D.teams.length; i++) if (D.teams[i].n === n) return i; return -1; }
+  function teamOf(p){ var i = teamIdx(p.t); return i < 0 ? null : D.teams[i]; }
+  function sumA(a){ var s = 0, c = 0; (a || []).forEach(function(v){ if (v != null){ s += v; c++; } }); return { s: s, c: c }; }
+  function pTot(p){
+    var k = sumA(p.k), d = sumA(p.d), sv = sumA(p.s);
+    return { k: k.s, d: d.s, ad: d.c ? Math.round(d.s / d.c) : null, as: sv.c ? Math.round(sv.s / sv.c * 10) / 10 : null, any: k.c + d.c + sv.c > 0 };
+  }
+  function fmtN(n){ return n == null ? '–' : Math.round(n).toLocaleString('ko-KR'); }
+  function fmtT(v){ if (v == null) return '–'; var m = Math.floor(v), s = Math.round((v - m) * 60); if (s === 60){ m++; s = 0; } return m + ':' + (s < 10 ? '0' : '') + s; }
+  function norm(x){ return String(x || '').toLowerCase().replace(/\s+/g, ''); }
+  function rankOf(p, key){
+    var mine = pTot(p); if (!mine.any) return null;
+    var all = players().map(pTot).filter(function(o){ return o.any; }), r = 1;
+    all.forEach(function(o){ if (o[key] > mine[key]) r++; });
+    return { r: r, n: all.length };
+  }
+  var curP = null;
+  function findP(o){ var a = players(); for (var i = 0; i < a.length; i++) if (a[i].t === o.t && a[i].name === o.name) return a[i]; return null; }
+  function openPlayer(p){ curP = { t: p.t, name: p.name }; closeSugg(); renderPlayer(); $('pdlg').hidden = false; var x = $('pX'); if (x) x.focus(); }
+  function closePlayer(){ $('pdlg').hidden = true; curP = null; }
+  function renderPlayer(){
+    if (!curP || !D) return;
+    var p = findP(curP); if (!p){ closePlayer(); return; }
+    var t = teamOf(p), ti = teamIdx(p.t), T = pTot(p), rk = rankOf(p, 'k'), rd = rankOf(p, 'd');
+    var h = '<div class="ph"><button class="x" id="pX" aria-label="닫기">×</button><div class="eb">Player Stats</div><h2 id="pName">' + esc(p.name) + '</h2>'
+      + (t ? '<div class="tm">' + logoHTML(t) + '<span>TEAM ' + t.n + ' · <b>' + esc(t.name) + '</b></span></div>' : '')
+      + (rk ? '<div class="ranks"><span>킬 <b>' + rk.r + '위</b> / ' + rk.n + '명</span><span>딜량 <b>' + rd.r + '위</b> / ' + rd.n + '명</span></div>' : '') + '</div>';
+    if (!T.any) h += '<div class="pempty">아직 이 선수의 스탯이 들어오지 않았어요. 경기 기록이 입력되면 여기에 표시돼요.</div>';
+    else {
+      h += '<div class="pstats"><div><span>총 킬</span><strong>' + T.k + '</strong></div><div><span>총 딜량</span><strong>' + fmtN(T.d) + '</strong></div>'
+        + '<div><span>평균 딜량</span><strong>' + fmtN(T.ad) + '</strong></div><div><span>평균 생존</span><strong>' + fmtT(T.as) + '<small>분</small></strong></div></div>';
+      var rows = '';
+      for (var m = 0; m < D.matches; m++){
+        var k = p.k[m], d = p.d[m], sv = p.s[m], x = ti >= 0 && D.res[m] ? D.res[m][ti] : null, mp = mapName(m);
+        var none = k == null && d == null && sv == null;
+        rows += '<tr><td><b>Match ' + (m + 1) + '</b>' + (mp ? '<small>' + esc(mp) + '</small>' : '') + '</td>'
+          + (none ? '<td class="na">–</td><td class="na">–</td><td class="na">–</td>' : '<td>' + (k == null ? '–' : k) + '</td><td>' + fmtN(d) + '</td><td>' + fmtT(sv) + '</td>')
+          + '<td' + (x && x.r === 1 ? ' class="w"' : x && x.r ? '' : ' class="na"') + '>' + (x && x.r ? (x.r === 1 ? '★ ' : '') + x.r + '위' : '–') + '</td></tr>';
+      }
+      h += '<div class="pt2wrap"><table class="pt2"><thead><tr><th>매치</th><th>킬</th><th>딜량</th><th>생존</th><th>팀 순위</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    }
+    var mates = players().filter(function(q){ return q.t === p.t && q.name !== p.name; });
+    if (mates.length) h += '<div class="mates"><span>같은 팀</span>' + mates.map(function(q){ return '<button class="mate" data-t="' + q.t + '" data-n="' + esc(q.name) + '">' + esc(q.name) + '</button>'; }).join('') + '</div>';
+    $('pbox').innerHTML = h;
+  }
+  $('pbox').addEventListener('click', function(e){
+    if (e.target.closest('#pX')){ closePlayer(); return; }
+    var b = e.target.closest('.mate'); if (b){ curP = { t: +b.dataset.t, name: b.dataset.n }; renderPlayer(); }
+  });
+  $('pdlg').onclick = function(e){ if (e.target === this) closePlayer(); };
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !$('pdlg').hidden) closePlayer(); });
+
+  var sgItems = [], sgSel = -1;
+  function hl(name, raw){ var i = raw ? name.toLowerCase().indexOf(raw.toLowerCase()) : -1; return i < 0 ? esc(name) : esc(name.slice(0, i)) + '<mark>' + esc(name.slice(i, i + raw.length)) + '</mark>' + esc(name.slice(i + raw.length)); }
+  function closeSugg(){ $('sugg').hidden = true; sgItems = []; sgSel = -1; }
+  function doSearch(){
+    var raw = $('q').value.trim(), q = norm(raw);
+    if (!q || !D){ closeSugg(); return; }
+    var out = [];
+    players().forEach(function(p){ var n = norm(p.name), i = n.indexOf(q); if (i >= 0) out.push({ kind: 'p', p: p, sc: (n === q ? -1 : i === 0 ? 0 : 1) }); });
+    D.teams.forEach(function(t){ var n = norm(t.name), i = n.indexOf(q); if (i >= 0) out.push({ kind: 't', t: t, sc: (n === q ? -1 : i === 0 ? 0 : 1) + .5 }); });
+    out.sort(function(a, b){ return a.sc - b.sc; }); out = out.slice(0, 10);
+    sgItems = out; sgSel = out.length ? 0 : -1;
+    $('sugg').innerHTML = out.length ? out.map(function(o, i){
+      if (o.kind === 'p'){ var t = teamOf(o.p), T = pTot(o.p); return '<button class="sg" role="option" data-i="' + i + '" aria-selected="' + (i === sgSel) + '"><span class="ty pl">선수</span><b>' + hl(o.p.name, raw) + '</b><small>' + (t ? esc(t.name) : '') + (T.any ? ' · ' + T.k + '킬 · ' + fmtN(T.d) : '') + '</small></button>'; }
+      return '<button class="sg" role="option" data-i="' + i + '" aria-selected="' + (i === sgSel) + '"><span class="ty">팀</span><b>' + hl(o.t.name, raw) + '</b><small>TEAM ' + o.t.n + '</small></button>';
+    }).join('') : '<div class="sg-none">“' + esc(raw) + '”와 일치하는 선수나 팀이 없어요.</div>';
+    $('sugg').hidden = false;
+  }
+  function pick(i){
+    var o = sgItems[i]; if (!o) return;
+    if (o.kind === 'p'){ openPlayer(o.p); return; }
+    closeSugg(); openTeam = o.t.n; render();
+    var el = document.querySelector('.row[data-team="' + o.t.n + '"]'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  $('q').addEventListener('input', doSearch);
+  $('q').addEventListener('focus', function(){ if (this.value.trim()) doSearch(); });
+  $('q').addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ closeSugg(); return; }
+    if ($('sugg').hidden || !sgItems.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+      e.preventDefault(); sgSel = (sgSel + (e.key === 'ArrowDown' ? 1 : -1) + sgItems.length) % sgItems.length;
+      [].forEach.call($('sugg').querySelectorAll('.sg'), function(b, i){ b.setAttribute('aria-selected', i === sgSel); if (i === sgSel) b.scrollIntoView({ block: 'nearest' }); });
+    } else if (e.key === 'Enter'){ e.preventDefault(); pick(sgSel); }
+  });
+  $('sugg').addEventListener('mousedown', function(e){ e.preventDefault(); });
+  $('sugg').addEventListener('click', function(e){ var b = e.target.closest('.sg'); if (b) pick(+b.dataset.i); });
+  document.addEventListener('click', function(e){ if (!e.target.closest('#find')) closeSugg(); });
+  $('rows').addEventListener('click', function(e){ var b = e.target.closest('.plb'); if (b){ e.stopPropagation(); var p = findP({ t: +b.dataset.t, name: b.dataset.n }); if (p) openPlayer(p); } });
+
   function needLogos(){
     var ids = D.teams.map(function(t){ return t.logo; }).filter(function(id){ return id && !asked[id]; });
     if (!ids.length) return;
@@ -599,10 +770,10 @@ body.obs .obs-head{display:flex}
   function setLive(ok, t){ $('live').className = 'live' + (ok ? '' : ' off'); $('liveT').textContent = t; }
   function load(){
     api(ID ? { api: 'board', id: ID, pin: 1 } : { api: 'board' }).then(function(d){
-      var sig = JSON.stringify([d.res, d.teams, d.title, d.maps]);
+      var sig = JSON.stringify([d.res, d.teams, d.title, d.maps, d.players]);
       var first = !D; D = d; applyBrand(d.brand);
       setLive(true, 'LIVE · ' + d.at);
-      if (first || sig !== lastSig){ lastSig = sig; render(); if (!first) $('rows').classList.add('fade'), setTimeout(function(){ $('rows').classList.remove('fade'); }, 400); }
+      if (first || sig !== lastSig){ lastSig = sig; render(); renderPlayer(); if (!$('sugg').hidden) doSearch(); if (!first) $('rows').classList.add('fade'), setTimeout(function(){ $('rows').classList.remove('fade'); }, 400); }
       needLogos();
     }).catch(function(e){
       setLive(false, 'OFFLINE');
